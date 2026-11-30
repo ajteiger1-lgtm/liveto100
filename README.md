@@ -22,7 +22,7 @@ and for per-side moves `w`/`r` are the left side and `w2`/`r2` the right side.
 Cardio entries are `{ min, dist, note }`.
 
 ## Rules that keep old data readable
-- Move ids (`backsquat`, `pullup`, ...) are permanent. A move that leaves the program moves to `LEGACY_EX`, never deleted.
+- Move ids (`backsquat`, `pullup`, ...) are permanent. Example: the standing overhead press (`dbohp`) was replaced by the incline press and now lives in `LEGACY_EX`. A move that leaves the program moves to `LEGACY_EX`, never deleted.
 - Format changes bump `SCHEMA` and add an upgrade step in `upgradeSession`. Upgrades never delete.
 - Before any upgrade runs, the app keeps an untouched copy of your data (`ss.snapshot.*`).
 - Importing a backup merges it: newer copy of a workout wins, nothing is removed.

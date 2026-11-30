@@ -308,7 +308,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 /* ---------- PROGRAM DATA: Block 1 · Foundations (weeks 1-4) ---------- */
-const START = '2026-11-09'; // Monday
+const START = '2026-11-23'; // Monday of Week 1 on the calendar. Moved back a week after the holiday break so this week is Week 2.
 const WEEKS = {
   1: { label: 'Learn it', rir: '3 in the tank', deload: false, tip: 'Light and smooth. Own every position before you add load.' },
   2: { label: 'Build', rir: '2–3 in the tank', deload: false, tip: 'Same lifts, a touch heavier or one more rep than week 1.' },
@@ -321,7 +321,7 @@ const L = (id, name, sets, reps, o = {}) => Object.assign({ id, name, kind: 'lif
 
 const SESSIONS = {
   mon: {
-    key: 'mon', day: 'Mon', name: 'Strength A', sub: 'Squat · Pull · Press', mins: 60, kind: 'hard',
+    key: 'mon', day: 'Mon', name: 'Strength A', sub: 'Squat · Pull · Press', mins: 62, kind: 'hard',
     warm: [
       ['90/90 hip switches', '8 per side', 'Sit tall, lift the knees slightly off the floor as you switch.'],
       ['Thoracic open books', '8 per side', 'Side-lying, knees stacked. Follow your hand with your eyes.'],
@@ -338,7 +338,7 @@ const SESSIONS = {
       ]},
       { title: 'Superset A', items: [
         L('pullup', 'Pull-up', 4, 8, { load: 'bw', step: 5, how: 'Full hang at the bottom, chin over the bar. Add weight only when 8 reps feel easy.' }),
-        L('dbohp', 'Standing dumbbell overhead press', 3, 8, { step: 5, how: 'Glutes tight, ribs down. Press up and slightly back so the dumbbells finish over your ears.' }),
+        L('incdb', 'Incline dumbbell press', 3, 8, { step: 5, how: 'Bench at a low incline, about 30 degrees. Shoulder blades pinched down and back, feet planted. Lower with control to the chest line and press up. Aim for 8 to 10 reps with 2 to 3 left in the tank.' }),
         L('pallof', 'Pallof press', 3, 10, { unit: 'per side', step: 5, how: 'Cable or band at chest height. Press out and resist the pull. Hips and shoulders stay square.' })
       ]},
       { title: 'Superset B', items: [
@@ -387,7 +387,7 @@ const SESSIONS = {
   },
 
   wed: {
-    key: 'wed', day: 'Wed', name: 'Easy Run', sub: 'Trail · Conversational', mins: 45, kind: 'easy',
+    key: 'wed', day: 'Wed', name: 'Easy Run', sub: 'Trail · Conversational · Push + Row', mins: 55, kind: 'easy',
     warm: [
       ['Leg swings', '10 per leg, each direction', 'Hold something for balance. Swing loose and easy.'],
       ['Ankle rocks', '10 per side', 'Knee travels over the toes with the heel down.'],
@@ -401,6 +401,10 @@ const SESSIONS = {
         L('spanish', 'Spanish squat hold, band', 3, 30, { unit: 'sec', load: 'bw', how: 'Band around a post and behind your knees. Sit back until shins are vertical. Great for kneecap tendons.' }),
         L('tibraise', 'Tibialis raise, wall', 2, 15, { load: 'bw', unit: 'reps', how: 'Back against a wall, feet forward. Lift the toes toward your shins.' }),
         L('sidehip', 'Side-lying hip abduction, band', 2, 12, { unit: 'per side', load: 'bw', how: 'Band around the thighs. Lift the top leg with the toe pointing slightly down. For the outer hip.' })
+      ]},
+      { title: 'Superset A', items: [
+        L('pushup', 'Push-up, feet elevated', 3, 10, { load: 'bw', step: 5, how: 'Feet on a bench or step, hands under the shoulders, body in one line. Lower for a slow count of three and press up. Aim for 10 to 15 reps with 2 to 3 left in the tank. Add weight on your back once 15 feels easy.' }),
+        L('dbrow', 'One-arm dumbbell row', 3, 10, { unit: 'per side', step: 5, how: 'One hand and knee on the bench, back flat. Pull the dumbbell toward your hip and squeeze the shoulder blade back. Lower slowly and do not twist.' })
       ]}
     ],
     cool: [
@@ -410,7 +414,7 @@ const SESSIONS = {
   },
 
   thu: {
-    key: 'thu', day: 'Thu', name: 'Strength B', sub: 'Hinge · Push · Carry', mins: 60, kind: 'hard',
+    key: 'thu', day: 'Thu', name: 'Strength B', sub: 'Hinge · Push · Carry', mins: 68, kind: 'hard',
     warm: [
       ['Cat and camel', '8', 'Move slowly through every segment of the spine.'],
       ['Bird dog', '6 per side', 'Reach long, keep the hips level. Pause for a breath.'],
@@ -432,6 +436,7 @@ const SESSIONS = {
       ]},
       { title: 'Superset B', items: [
         L('bss', 'Bulgarian split squat', 3, 8, { unit: 'per side', step: 5, how: 'Back foot on a bench. Front shin tall, lower straight down. Dumbbells at your sides.' }),
+        L('dbpress', 'Flat dumbbell press', 3, 8, { step: 5, how: 'Flat bench, shoulder blades pinched down and back, feet planted. Lower with control until the elbows are just below the bench line, then press up. Aim for 8 to 10 reps with 2 to 3 left in the tank.' }),
         L('sbcarry', 'Sandbag bear-hug carry', 3, 30, { unit: 'm', step: 5, how: 'Hug the bag tight to the chest. Small steps, upright posture, breathe.' })
       ]},
       { title: 'Core', items: [
@@ -519,7 +524,7 @@ const QUOTES = [
 
 /* ---------- Starting-weight guesses (lb) and your gym's limits ---------- */
 const START_W = { backsquat: 185, dbohp: 35, slrdl: 30, suitcase: 35, pallof: 25, lddb: 15, kbswing: 35, medslam: 15, kbclean: 25, scp: 25,
-  plateplank: 25, medrot: 10, deadlift: 185, pushpress: 95, bss: 30, sbcarry: 50, woodchop: 20, medohthrow: 10, tgu: 10, sled: 90, sbshoulder: 50 };
+  plateplank: 25, medrot: 10, deadlift: 185, pushpress: 95, bss: 30, sbcarry: 50, woodchop: 20, medohthrow: 10, tgu: 10, sled: 90, sbshoulder: 50, incdb: 45, dbpress: 50, dbrow: 50 };
 const CAPS = { kbswing: 40, kbclean: 40, slrdl: 40, tgu: 40 }; // heaviest kettlebell is 40 lb
 Object.values(SESSIONS).forEach(s => s.blocks.forEach(b => b.items.forEach(ex => {
   if (START_W[ex.id] != null) ex.start = START_W[ex.id];
@@ -539,7 +544,10 @@ const RECOV = ['Wrecked', 'Drained', 'Heavy', 'Tired', 'A bit flat', 'Okay', 'De
 
 /* Data safety: exercise ids are permanent. A move that leaves the program gets moved here, unchanged,
    so its history keeps its name, units and charts. */
-const LEGACY_EX = [];
+const LEGACY_EX = [
+  // Replaced by the incline dumbbell press on Mondays (Dec 2026). Kept so earlier history and charts still show it.
+  { id: 'dbohp', name: 'Standing dumbbell overhead press', kind: 'lift', sets: 3, reps: 8, unit: 'reps', step: 5, load: 'weight' }
+];
 /* ---------- CORE: state, dates, persistence ---------- */
 const S = { tab: 'today', sessions: {}, activeId: null, draft: {}, editing: null, sheet: null, cloud: 'pending', mode: 'focus', editStep: null, preview: null, histDay: null, histMonth: null, rateOpen: null, delAsk: null };
 let DB = null;
@@ -590,12 +598,14 @@ function streakCount() {
   while (days.has(dateKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+/* a set logged with 0 reps (both sides) was skipped: it never counts in stats, charts or suggestions */
+const doneSets = e => ((e && e.sets) || []).filter(x => x && ((x.r || 0) > 0 || (x.r2 || 0) > 0));
 /* smart starting suggestion for a lift, from what you did last time */
 function recommend(ex, week, exceptId) {
   if (ex.kind !== 'lift') return null;
   const hasW = showW(ex), last = lastFor(ex.id, exceptId);
   let w = hasW ? (ex.start || 0) : 0, why = hasW && ex.start ? 'Starting guess' : '';
-  const sets = last && last.e.sets ? last.e.sets.filter(Boolean) : [];
+  const sets = last && last.e.sets ? doneSets(last.e) : [];
   if (sets.length) {
     const all = sets.flatMap(x => sidesOf(ex, x));
     const topW = Math.max(...all.map(x => x.w || 0));
@@ -633,7 +643,7 @@ function lastFor(exId, exceptId) {
   for (const s of sortedSessions()) {
     if (s.id === exceptId) continue;
     const e = s.entries && s.entries[exId];
-    if (e && ((e.sets && e.sets.length) || e.min)) return { date: s.date, e };
+    if (e && ((e.sets && doneSets(e).length) || e.min)) return { date: s.date, e };
   }
   return null;
 }
@@ -643,19 +653,19 @@ function lastText(ex, last) {
   if (ex.kind === 'cardio') {
     const e = last.e; return `<b>Last:</b> ${e.min} min${e.dist ? ' · ' + e.dist + ' mi' : ''}`;
   }
-  const parts = last.e.sets.filter(Boolean).map(s => setShort(ex, s));
+  const parts = doneSets(last.e).map(s => setShort(ex, s));
   return `<b>Last:</b> ${esc(parts.join(', '))}`;
 }
 function suggestion(ex, last) {
   if (!last || ex.kind !== 'lift') return '';
-  const sets = last.e.sets; if (!sets.length) return '';
+  const sets = doneSets(last.e); if (!sets.length) return '';
   const rirs = sets.map(s => s.rir).filter(v => v != null);
   const hasW = showW(ex);
   if (rirs.length && Math.min(...rirs) === 0) return 'You hit your limit last time. Match it with cleaner reps.';
   if (rirs.length && Math.min(...rirs) >= 2) return hasW ? `Felt easy. Try +${ex.step} lb or 1–2 more reps.` : 'Felt easy. Add a rep or slow the tempo.';
   return 'Match it, then add a rep.';
 }
-const showW = ex => !(ex.load === 'bw' && !/pull-up|chin-up/i.test(ex.name));
+const showW = ex => !(ex.load === 'bw' && !/pull-up|chin-up|push-up/i.test(ex.name));
 const repStep = ex => /^(sec|m)/.test(ex.unit) ? 5 : 1;
 const defaultRir = wk => ({ 1: 3, 2: 2, 3: 1, 4: 4 }[wk] ?? 2);
 
@@ -841,7 +851,7 @@ function viewWeek() {
 
 function setLine(ex, e) {
   if (!e) return '';
-  if (e.sets) return e.sets.filter(Boolean).map(s => `${setShort(ex, s)}${s.rir != null ? ' (' + s.rir + ')' : ''}`).join(', ');
+  if (e.sets) return doneSets(e).map(s => `${setShort(ex, s)}${s.rir != null ? ' (' + s.rir + ')' : ''}`).join(', ');
   if (e.min) return `${e.min} min${e.dist ? ' · ' + e.dist + ' mi' : ''}`;
   return '';
 }
@@ -857,7 +867,7 @@ function histDetail(s) {
   const known = new Set(); if (sess) sess.blocks.forEach(b => b.items.forEach(x => known.add(x.id)));
   Object.keys(s.entries || {}).forEach(id => { if (known.has(id)) return; const ex = findEx(id) || {}, t = setLine(ex, s.entries[id]); if (t) lines.push(`<div class="ex"><span>${esc(ex.name || id)}</span><span class="tnum">${esc(t)}</span></div>`); });
   sess && sess.blocks.forEach(b => { if (b.group) { const gid = 'grp:' + b.items.map(x => x.id).join('+'), tm = s.times && s.times[gid]; if (tm >= 1) lines.push(`<div class="ex"><span class="muted">${esc(b.title)} time</span><span class="tnum">${fmtDur(tm)}</span></div>`); } });
-  const n = s.entries ? Object.values(s.entries).reduce((a, e) => a + (e.sets ? e.sets.filter(Boolean).length : 0), 0) : 0;
+  const n = s.entries ? Object.values(s.entries).reduce((a, e) => a + (e.sets ? doneSets(e).length : 0), 0) : 0;
   const names = ids => (ids || []).map(id => (findEx(id) || {}).name).filter(Boolean).join(', ');
   const asking = S.delAsk === s.id;
   return `<article class="card ex">
@@ -942,7 +952,7 @@ function exHistory(ex) { // oldest first
   sortedSessions().slice().reverse().forEach(s => {
     if (!hasContent(s)) return;
     const e = s.entries && s.entries[ex.id]; if (!e || !e.sets) return;
-    const sets = e.sets.filter(Boolean); if (sets.length) out.push({ date: s.date, sets, sid: s.id });
+    const sets = doneSets(e); if (sets.length) out.push({ date: s.date, sets, sid: s.id });
   });
   return out;
 }
